@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>使用说明书 — 界行 Jiexing</title>
+  <meta name="description" content="界行（Jiexing）官方使用说明书：从安装上手、Ctrl/Shift/Alt 三模元素捕获、画中画后台运行、变量与流程编排到 AI MCP 接入与常见问题排查。" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='8' fill='%23172D2A'/%3E%3Cpath d='M10 11h13v5h-8v9h11' fill='none' stroke='%23DDF1E6' stroke-width='3'/%3E%3Cpath d='m22 11 5 5-5 5' fill='none' stroke='%236BE4B0' stroke-width='3'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./guide.css" />
+</head>
+<body>
+  <div class="bg-aura" aria-hidden="true"></div>
+
+  <!-- 顶部导航 -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="./index.html" class="brand" aria-label="返回界行首页">
+        <svg class="brand-mark" width="32" height="32" viewBox="0 0 36 36" aria-hidden="true">
+          <rect width="36" height="36" rx="8" fill="#172D2A" />
+          <path d="M10 11h13v5h-8v9h11" fill="none" stroke="#DDF1E6" stroke-width="3" />
+          <path d="m22 11 5 5-5 5" fill="none" stroke="#6BE4B0" stroke-width="3" />
+        </svg>
+        <span class="brand-name">界行</span>
+        <span class="brand-sub">使用说明书</span>
+      </a>
+
+      <nav class="nav-links" aria-label="主导航">
+        <a href="./index.html">官网首页</a>
+        <a href="#quickstart">快速入门</a>
+        <a href="#capture">元素捕获</a>
+        <a href="#pip">画中画</a>
+        <a href="#workflow">流程与变量</a>
+        <a href="#faq">常见问题</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-ghost btn-sm" href="https://chromewebstore.google.com/detail/ljfnlclhcdgaelbfdmenmonomhlajgnc" target="_blank" rel="noopener">
+          Chrome 扩展
+        </a>
+        <a class="btn btn-primary btn-sm" href="https://github.com/fy-xiaofeng/jiexing-official/releases/latest" target="_blank" rel="noopener">
+          下载客户端
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container guide-layout">
+    <!-- 左侧粘性目录 -->
+    <aside class="guide-sidebar" aria-label="说明书目录">
+      <div class="guide-search-wrap">
+        <svg class="guide-search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="guide-search" class="guide-search-input" type="search" placeholder="搜索关键词，如 OCR / 画中画 / Alt…" aria-label="搜索说明书" />
+      </div>
+
+      <div class="toc-group-title">入门与基础</div>
+      <ul class="toc-list">
+        <li><a href="#quickstart" class="active"><span class="toc-num">1</span>快速入门（3 分钟上手）</a></li>
+        <li><a href="#capture"><span class="toc-num">2</span>三模元素捕获与快捷键</a></li>
+        <li><a href="#pip"><span class="toc-num">3</span>画中画与不抢鼠标运行</a></li>
+      </ul>
+
+      <div class="toc-group-title">编排与进阶</div>
+      <ul class="toc-list">
+        <li><a href="#workflow"><span class="toc-num">4</span>流程编排、变量与元素库</a></li>
+        <li><a href="#data"><span class="toc-num">5</span>文件、Excel、数据库与定时</a></li>
+        <li><a href="#plugins"><span class="toc-num">6</span>插件中心与在线模板</a></li>
+        <li><a href="#ai-mcp"><span class="toc-num">7</span>用 AI（MCP）一句话写流程</a></li>
+      </ul>
+
+      <div class="toc-group-title">排错支持</div>
+      <ul class="toc-list">
+        <li><a href="#faq"><span class="toc-num">8</span>常见问题与排查（FAQ）</a></li>
+      </ul>
+    </aside>
+
+    <!-- 右侧说明书正文 -->
+    <div class="guide-content" id="guide-content">
+      <section class="guide-hero-card">
+        <span class="eyebrow">界行 Jiexing · 官方人工学习手册</span>
+        <h1>从零上手界行桌面与浏览器自动化</h1>
+        <p>
+          这份说明书面向实际使用者编写，无需编程基础。按照目录顺序阅读，3 分钟即可跑通第一个自动化流程；遇到老旧 ERP、纯图标按钮、多屏缩放或网页登录态场景，直接按对应章节操作即可。
+        </p>
+        <div class="guide-quick-pills">
+          <a href="#quickstart">安装与首次运行 →</a>
+          <a href="#capture">Ctrl / Shift / Alt 捕获秘籍 →</a>
+          <a href="#pip">开启画中画不抢鼠标 →</a>
+          <a href="#faq">遇到报错怎么查 →</a>
+        </div>
+      </section>
+
+      <div id="guide-empty" class="guide-empty-search">
+        未找到匹配的章节内容，试试搜索「捕获」「OCR」「CV」「画中画」「变量」或「插件」。
+      </div>
+
+      <!-- 第 1 章：快速入门 -->
+      <article class="guide-section" id="quickstart" data-keywords="安装 下载 扩展 chrome 入门 更新 模板">
+        <div class="guide-section-head">
+          <span class="guide-chapter-badge">1</span>
+          <h2>快速入门（3 分钟跑通第一个流程）</h2>
+        </div>
+
+        <div class="step-cards">
+          <div class="step-card">
+            <span class="step-index">STEP 1</span>
+            <strong>安装 Windows 客户端</strong>
+            <p>前往 <a href="https://github.com/fy-xiaofeng/jiexing-official/releases/latest" target="_blank" rel="noopener">GitHub Releases</a> 下载最新版 <code>Jiexing-Setup-v*-win-x64.exe</code> 并一键安装（支持 Windows 10 / 11 64 位）。</p>
+          </div>
+          <div class="step-card">
+            <span class="step-index">STEP 2</span>
+            <strong>安装 Chrome 浏览器扩展</strong>
+            <p>如需自动化网页，前往 <a href="https://chromewebstore.google.com/detail/ljfnlclhcdgaelbfdmenmonomhlajgnc" target="_blank" rel="noopener">Chrome 应用商店</a> 安装「界行·web」。安装后无需配置端口，打开界行客户端自动直连。</p>
+          </div>
+          <div class="step-card">
+            <span class="step-index">STEP 3</span>
+            <strong>新建或套用成熟模板</strong>
+            <p>打开界行工作台，在左侧「模板」页可直接一键导入现成流程，或在「我的流程」新建空白流程、拖入节点并点击顶部「运行」。</p>
+          </div>
+        </div>
+
+        <div class="callout">
+          <strong>软件内自动增量更新：</strong>当官方发布新版本时，软件右下角会自动弹出更新提示，点击「软件内一键更新」仅下载约 6MB 差量补丁并自动重启升级，无需反复下载完整安装包。
+        </div>
+      </article>
+
+      <!-- 第 2 章：三模元素捕获 -->
+      <article class="guide-section" id="capture" data-keywords="捕获 拾取 控件 ctrl shift alt ocr cv 图像 视觉 红框 蓝框 绿框 多屏 缩放 滚轮 相似元素 erp delphi">
+        <div class="guide-section-head">
+          <span class="guide-chapter-badge">2</span>
+          <h2>三模元素捕获与快捷键（核心必学）</h2>
+        </div>
+
+        <p>
+          在流程节点（如「点击」「输入」「读取文本」）的右侧配置面板点击<strong>「捕获元素」</strong>后，屏幕会弹出拾取浮窗。此时你可以通过 3 个快捷键在<strong>控件识别、文字 OCR、CV 识图</strong>三种模式间瞬间切换，边框颜色会同步变化，一眼分清当前模式：
+        </p>
+
+        <div class="mode-grid">
+          <div class="mode-card mode-red">
+            <span class="mode-tag">● 红框 · 控件模式（默认）</span>
+            <h4><kbd>Ctrl</kbd> + 左键点击</h4>
+            <p><strong>适用：</strong>网页元素、现代桌面软件（Office / 微信 / 浏览器 / 标准 Windows 控件）以及支持 MSAA 的传统软件。</p>
+            <p><strong>进阶：</strong>悬停在桌面控件上时，按住 <kbd>Ctrl</kbd> + <strong>鼠标滚轮</strong>可上下切换父子层级，精准选中外层按钮而非内部文字。</p>
+          </div>
+
+          <div class="mode-card mode-blue">
+            <span class="mode-tag">● 蓝框 · 视觉文字 OCR</span>
+            <h4><kbd>Shift</kbd> + 点击 / 拖框</h4>
+            <p><strong>适用：</strong>老旧 Delphi / ERP / 财务软件、自绘界面、游戏菜单、或任何红框选不中内部按钮的窗口。</p>
+            <p><strong>原理：</strong>内置本地 PP-OCRv5 引擎，按画面文字与相对位置定位。若拖框区域内没有文字，会自动无缝降级为 CV 图像模板。</p>
+          </div>
+
+          <div class="mode-card mode-green">
+            <span class="mode-tag">● 绿框 · CV 图像识别</span>
+            <h4><kbd>Alt</kbd> + 点击 / 拖框</h4>
+            <p><strong>适用：</strong>没有任何文字的<strong>纯图标按钮</strong>、复选框、工具栏小图标、图形开关。</p>
+            <p><strong>原理：</strong>按住 <kbd>Alt</kbd> 出现 48×48 绿色瞄准框，单击即抓图标、拖框可精裁区域。内置多尺度缩放与 RGB 色彩校验，防止把灰禁用图标误当绿启用图标。</p>
+          </div>
+        </div>
+
+        <h3>什么时候选哪种模式？（经验口诀）</h3>
+        <ul>
+          <li><strong>网页与普通软件</strong>：优先用 <kbd>Ctrl</kbd>（红框），速度最快、抗界面排版变动最强。</li>
+          <li><strong>老 ERP / 自绘软件有文字的按钮</strong>：用 <kbd>Shift</kbd> + 拖框（蓝框），完全不受屏幕分辨率缩放影响，识别最稳。</li>
+          <li><strong>无文字的纯图标 / 复选框</strong>：用 <kbd>Alt</kbd> + 拖框（绿框），框选时尽量紧贴图标主体，避免框进大片纯色背景。</li>
+          <li><strong>取消拾取</strong>：随时按 <kbd>Esc</kbd> 退出捕获状态。</li>
+        </ul>
+
+        <h3>批量采集网页列表（相似元素）</h3>
+        <p>
+          需要抓取网页上的新闻列表、商品价格、表格多行数据时，使用「获取相似元素」节点：按提示依次点选<strong>第 1 条和第 2 条</strong>同类元素，界行会自动拟合共同路径，一次性提取整页全部数据。
+        </p>
+
+        <div class="callout">
+          <strong>多屏幕与不同缩放比支持：</strong>界行已原生开启 <code>PerMonitorV2</code> 感知，即使笔记本主屏 150% 缩放、外接副屏 100% 缩放混用，在任意屏幕上捕获与回放点击都不会产生坐标偏移。
+        </div>
+      </article>
+
+      <!-- 第 3 章：画中画 -->
+      <article class="guide-section" id="pip" data-keywords="画中画 pip 后台 不抢鼠标 独立桌面 副屏 交互方式 软件层 硬件层">
+        <div class="guide-section-head">
+          <span class="guide-chapter-badge">3</span>
+          <h2>画中画（PiP）与不抢鼠标运行</h2>
+        </div>
+
+        <p>
+          点击顶部工具栏<strong>「画中画运行」</strong>右侧的下拉箭头，可以切换两种后台执行方案，让你在跑自动化流程的同时照常办公、聊天、写文档：
+        </p>
+
+        <div class="guide-table-wrap">
+          <table class="guide-table">
+            <thead>
+              <tr>
+                <th>运行模式</th>
+                <th>是否复用登录态</th>
+                <th>是否抢占鼠标</th>
+                <th>推荐场景</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>免登录画中画（推荐）</strong></td>
+                <td>复用你常用 Chrome 与当前桌面登录状态</td>
+                <td>不抢鼠标（可小窗实时预览进度）</td>
+                <td>日常高频网页/桌面任务，免去每次重新扫码登录</td>
+              </tr>
+              <tr>
+                <td><strong>独立新桌面模式</strong></td>
+                <td>在隔离桌面中运行，需首次登录一次</td>
+                <td>完全隔离，互不干扰</td>
+                <td>需要长时间无人值守、大量桌面键鼠操作的重度流程</td>
+              </tr>
+              <tr>
+                <td><strong>普通前台运行</strong></td>
+                <td>直接使用当前屏幕</td>
+                <td>硬件层动作会移动鼠标</td>
+                <td>开发调试流程、或需要人工目视核对每一步操作</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>节点「执行方式」怎么选？</h3>
+        <ul>
+          <li><strong>自动（推荐）</strong>：优先使用不抢焦点的后台控件/消息交互，必要时自动回落真实键鼠。</li>
+          <li><strong>软件层</strong>：仅通过控件接口或后台消息触发，全程不动物理鼠标（部分老旧自绘界面可能不支持）。</li>
+          <li><strong>硬件层</strong>：强制把目标窗口切到前台，模拟真实物理鼠标点击与键盘输入，兼容性最高，专治顽固 ERP 或防自动化输入框。</li>
+        </ul>
+      </article>
+
+      <!-- 第 4 章：流程编排、变量与元素库 -->
+      <article class="guide-section" id="workflow" data-keywords="流程 节点 变量 引用 条件 循环 元素库 全局元素 连接管理 密钥">
+        <div class="guide-section-head">
+          <span class="guide-chapter-badge">4</span>
+          <h2>流程编排、变量与元素库</h2>
+        </div>
+
+        <h3>1. 引用上游节点结果（变量语法）</h3>
+        <p>
+          每个节点执行完成后都会产生返回值。在下游节点的输入框里点击右侧<strong>「插入变量」</strong>图标，即可直接挑选上游结果，系统会自动生成变量标签，例如：
+        </p>
+        <pre><code>{{steps.读取订单号.value}}</code></pre>
+        <p>
+          也可以在文本中混排拼接，例如把提取到的标题和当前日期拼成文件名：<code>日报_{{steps.提取标题.value}}.xlsx</code>。
+        </p>
+
+        <h3>2. 流程控制与容错</h3>
+        <ul>
+          <li><strong>条件分支（如果 / 否则）</strong>：根据文本包含、数值比较或「元素是否存在」决定走哪条路径。</li>
+          <li><strong>循环遍历</strong>：配合「获取相似元素」或「读取 Excel」逐行处理数据，支持随时中止或跳过当前项。</li>
+          <li><strong>重试与超时</strong>：在节点高级设置中可调整超时时间（默认 20 秒）和失败重试次数；每次执行失败都会自动留存<strong>现场失败截图</strong>，在运行记录里点开即可排查。</li>
+        </ul>
+
+        <h3>3. 全局元素库与应用元素库</h3>
+        <ul>
+          <li><strong>全局元素库</strong>：适合存放跨流程共用的高频控件（如 ERP 主菜单按钮、登录确认键）。</li>
+          <li><strong>从全局元素添加</strong>：在具体流程底部元素面板点击「从全局元素添加」，会以<strong>独立副本</strong>导入当前应用，后续修改全局元素不会意外破坏已经稳定运行的旧流程。</li>
+        </ul>
+
+        <h3>4. 连接管理（安全存密码）</h3>
+        <p>
+          数据库密码、API Token、2FA 密钥等敏感信息不要明文写在流程里，请统一录入左侧「连接管理」。所有凭据均通过 <strong>Windows DPAPI</strong> 本机加密存储，导出分享流程时不会泄露密码。
+        </p>
+      </article>
+
+      <!-- 第 5 章：文件、Excel、数据库与定时 -->
+      <article class="guide-section" id="data" data-keywords="excel csv 文件 数据库 sql mysql sqlite 定时 调度 cron">
+        <div class="guide-section-head">
+          <span class="guide-chapter-badge">5</span>
+          <h2>文件、Excel、数据库与定时调度</h2>
+        </div>
+
+        <ul>
+          <li><strong>Excel / CSV 读写</strong>：内置原生读写引擎，无需本机安装 Microsoft Office 即可高速读写 <code>.xlsx</code> 与 <code>.csv</code> 表格。</li>
+          <li><strong>文件与文件夹操作</strong>：支持读取/写入文本、遍历目录、重命名、复制移动、监听新增文件。</li>
+          <li><strong>数据库直连</strong>：支持 SQLite、MySQL、PostgreSQL、SQL Server，搭配连接管理即可在流程中直接查询并回填业务系统。</li>
+          <li><strong>定时任务调度</strong>：在「调度」页面为任意流程绑定 Cron 表达式（例如每个工作日早 9:00：<code>0 9 * * 1-5</code>），软件后台驻留期间自动准时触发并记录每次执行日志。</li>
+        </ul>
+      </article>
+
+      <!-- 第 6 章：插件中心与在线模板 -->
+      <article class="guide-section" id="plugins" data-keywords="插件 扩展 模板 热加载 社区 python">
+        <div class="guide-section-head">
+          <span class="guide-chapter-badge">6</span>
+          <h2>插件中心与在线模板</h2>
+        </div>
+
+        <ul>
+          <li><strong>成熟流程模板</strong>：打开左侧「模板」页会自动同步开源仓库 <a href="https://github.com/fy-xiaofeng/jiexing-templates" target="_blank" rel="noopener">jiexing-templates</a> 中的实用流程，支持离线缓存，一键导入修改即可用。</li>
+          <li><strong>插件热加载（无需重启）</strong>：在「插件中心」安装或导入社区脚本插件（<a href="https://github.com/fy-xiaofeng/jiexing-plugins" target="_blank" rel="noopener">jiexing-plugins</a>）后，节点库与配置表单<strong>立即可用，无需重启软件</strong>。</li>
+          <li><strong>自定义脚本扩展</strong>：支持在流程中直接运行 Python / Node 脚本，也支持把常用脚本封装成带可视化表单的 <code>plugin.json</code> 插件分享给团队。</li>
+        </ul>
+      </article>
+
+      <!-- 第 7 章：AI 与 MCP -->
+      <article class="guide-section" id="ai-mcp" data-keywords="ai mcp claude cursor skill agent api 本地接口">
+        <div class="guide-section-head">
+          <span class="guide-chapter-badge">7</span>
+          <h2>用 AI（MCP）一句话编排流程</h2>
+        </div>
+
+        <p>
+          界行启动后会自动在本地开启标准 MCP Server 与 REST API（仅监听本机 <code>127.0.0.1:18790</code>，凭本机随机 <code>api-token</code> 鉴权，安全不暴露外网）。你可以让 Claude、Cursor、Antigravity 等 AI 助手直接帮你查节点、写流程、跑试运行。
+        </p>
+
+        <ol>
+          <li>在你的 AI 客户端中安装官方开源技能包：<a href="https://github.com/fy-xiaofeng/jiexing-skills" target="_blank" rel="noopener">fy-xiaofeng/jiexing-skills</a>。</li>
+          <li>保持界行桌面客户端处于打开状态。</li>
+          <li>直接向 AI 下达自然语言需求，例如：<em>「帮我在界行里新建一个流程：打开 Chrome 访问某后台，抓取表格前 20 条导出到桌面 Excel」</em>，AI 会自动调用本地接口完成节点编排并保存进你的工作台。</li>
+        </ol>
+      </article>
+
+      <!-- 第 8 章：常见问题 -->
+      <article class="guide-section" id="faq" data-keywords="faq 报错 问题 找不到 扩展 未连接 日志 截图 delphi erp 偏移">
+        <div class="guide-section-head">
+          <span class="guide-chapter-badge">8</span>
+          <h2>常见问题与排查（FAQ）</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>提示「界行·web 浏览器扩展尚未连接」怎么办？</summary>
+            <div class="faq-body">
+              <ol>
+                <li>确认已在当前使用的 Chrome 个人资料中安装了 <a href="https://chromewebstore.google.com/detail/ljfnlclhcdgaelbfdmenmonomhlajgnc" target="_blank" rel="noopener">界行·web 扩展</a> 且处于启用状态。</li>
+                <li>点击浏览器右上角扩展图标，确认状态为已连接；如刚装完扩展，重启一次 Chrome 即可通过 Native Messaging 自动秒连。</li>
+                <li>注意不要在 <code>chrome://</code> 设置页或空白新标签页测试网页元素捕获，请先打开一个普通 <code>https://</code> 网页。</li>
+              </ol>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>老旧 ERP / Delphi 软件捕获不到控件，或回放提示「未找到指定文字」？</summary>
+            <div class="faq-body">
+              <ul>
+                <li>有文字的按钮优先按住 <kbd>Shift</kbd> 拖框使用 <strong>OCR 视觉文字定位</strong>（蓝框）；纯图标按住 <kbd>Alt</kbd> 拖框使用 <strong>CV 图像识别</strong>（绿框）。</li>
+                <li>回放时确保目标窗口未被完全关闭；如果是老旧软件，节点的「执行方式」建议选<strong>自动</strong>或<strong>硬件层</strong>。</li>
+                <li>请确保已升级至 <code>v0.1.8+</code>，新版本已专门修复 Delphi 隐藏 <code>TApplication</code> 壳窗口导致的窗口句柄误判问题。</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>多屏幕、不同缩放比例（如主屏 150% + 副屏 100%）点击偏移怎么办？</summary>
+            <div class="faq-body">
+              请升级到最新版本（<code>v0.1.8+</code>）。新版已在进程启动层启用真正的 <code>PerMonitorV2</code> 感知，红/蓝/绿预览框与物理点击坐标均采用真实物理像素对齐，不再受跨屏 DPI 缩放影响。
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>运行报错后，日志和失败截图在哪里查看？</summary>
+            <div class="faq-body">
+              <ul>
+                <li><strong>软件内直接看</strong>：左侧「运行记录」点开对应任务即可看到每一步耗时、报错原因及现场截图。</li>
+                <li><strong>本地日志文件</strong>：<code>%LOCALAPPDATA%\Jiexing\AutoRPA\logs\desktop-YYYYMMDD.log</code></li>
+                <li><strong>失败截图目录</strong>：<code>%LOCALAPPDATA%\Temp\jiexing-failure-screenshots\</code></li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>为什么按 Alt 而不是 Win 键进行 CV 识图？</summary>
+            <div class="faq-body">
+              Windows 11（24H2 及以上）将 <code>Win + 左键</code> 占用为系统内置的 <code>ClickToDo</code> 快捷键，会弹出全屏遮罩干扰捕获。因此界行统一采用键盘左下角相邻且零冲突的三个修饰键：<kbd>Ctrl</kbd>（控件）、<kbd>Shift</kbd>（文字 OCR）、<kbd>Alt</kbd>（CV 识图）。
+            </div>
+          </details>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>界行 Jiexing</strong>
+        <span>本地优先的 AI 桌面与浏览器自动化工作台</span>
+      </div>
+      <div class="footer-links">
+        <a href="./index.html">官网首页</a>
+        <a href="https://github.com/fy-xiaofeng/jiexing-official/releases" target="_blank" rel="noopener">版本下载</a>
+        <a href="https://github.com/fy-xiaofeng/jiexing-skills" target="_blank" rel="noopener">官方 Skill</a>
+        <a href="https://github.com/fy-xiaofeng/jiexing-templates" target="_blank" rel="noopener">流程模板</a>
+        <a href="https://github.com/fy-xiaofeng/jiexing-plugins" target="_blank" rel="noopener">社区插件</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const searchInput = document.getElementById('guide-search');
+      const sections = Array.from(document.querySelectorAll('.guide-section'));
+      const tocLinks = Array.from(document.querySelectorAll('.toc-list a'));
+      const emptyTip = document.getElementById('guide-empty');
+
+      // 实时搜索过滤章节
+      if (searchInput) {
+        searchInput.addEventListener('input', () => {
+          const q = searchInput.value.trim().toLowerCase();
+          let visibleCount = 0;
+          sections.forEach((sec) => {
+            const hay = ((sec.dataset.keywords || '') + ' ' + sec.textContent).toLowerCase();
+            const show = !q || hay.includes(q);
+            sec.style.display = show ? '' : 'none';
+            if (show) visibleCount++;
+          });
+          if (emptyTip) emptyTip.style.display = visibleCount === 0 ? 'block' : 'none';
+        });
+      }
+
+      // 滚动高亮当前阅读目录
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const id = entry.target.getAttribute('id');
+            tocLinks.forEach((link) => {
+              link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+            });
+          });
+        }, { rootMargin: '-18% 0px -70% 0px', threshold: 0 });
+        sections.forEach((sec) => observer.observe(sec));
+      }
+    })();
+  </script>
+</body>
+</html>

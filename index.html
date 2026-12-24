@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>界行 Jiexing — 本地优先的 AI 桌面与浏览器自动化工作台</title>
-  <meta name="description" content="界行（Jiexing）是面向个人与团队的 Windows 桌面 & 浏览器自动化工作台。原生内置 MCP Server、免登录画中画不抢鼠标、真实登录态浏览器扩展与 PP-OCRv5 视觉识别。" />
+  <meta name="description" content="界行（Jiexing）是面向个人与团队的 Windows 桌面 & 浏览器自动化工作台。原生内置 MCP Server、极轻量桌面灵动岛、独立小程序生态、多账号浏览器空间、免登录画中画与 PP-OCRv5 视觉识别。" />
   <meta property="og:title" content="界行 Jiexing — 本地优先的 AI 桌面与浏览器自动化工作台" />
-  <meta property="og:description" content="让 AI 一句话编排，让界行在画中画里稳定执行。支持 MCP、真实登录态 Chrome 扩展、PP-OCRv5 与热加载社区插件。" />
+  <meta property="og:description" content="让 AI 一句话编排，让界行在画中画里稳定执行。支持 MCP、桌面灵动岛、独立小程序、多浏览器空间隔离、PP-OCRv5 与热加载社区插件。" />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='8' fill='%23172D2A'/%3E%3Cpath d='M10 11h13v5h-8v9h11' fill='none' stroke='%23DDF1E6' stroke-width='3'/%3E%3Cpath d='m22 11 5 5-5 5' fill='none' stroke='%236BE4B0' stroke-width='3'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="./styles.css" />
@@ -68,7 +68,7 @@
           </h1>
 
           <p class="hero-desc">
-            本地优先的 Windows 桌面与浏览器自动化工作台。内置标准 <strong>MCP Server</strong>、<strong>免登录画中画</strong>（不抢鼠标）、<strong>真实登录态浏览器扩展</strong>与本地 <strong>PP-OCRv5</strong> 视觉引擎，把繁琐重复操作沉淀为随时可复用的确定性流程。
+            本地优先的 Windows 桌面与浏览器自动化工作台。内置标准 <strong>MCP Server</strong>、<strong>极轻量桌面灵动岛</strong>、<strong>独立弹窗小程序</strong>、<strong>多账号浏览器空间</strong>与<strong>免登录画中画</strong>（不抢鼠标），把繁琐重复操作沉淀为随时可复用的确定性流程。
           </p>
 
           <div class="hero-cta">
@@ -190,20 +190,39 @@
         <div class="bento-grid">
           <article class="bento-card bento-wide reveal">
             <div class="bento-icon">🌐</div>
-            <h3>真实登录态浏览器扩展 · 零端口直连</h3>
+            <h3>多浏览器 &amp; 独立浏览器空间 · 零端口直连</h3>
             <p>
-              官方 <strong>界行·web</strong> 扩展已上架 Chrome 应用商店，通过 Native Messaging 标准通道直连桌面端，彻底告别本地端口冲突与断连。直接复用你日常登录的后台系统，支持双样本相似元素自动拟合，批量采集稳如磐石。
+              官方 <strong>界行·web</strong> 扩展通过 Native Messaging 零端口直连 Chrome 与 Edge，彻底告别端口冲突。内置<strong>多账号浏览器空间</strong>（独立 <code>--user-data-dir</code> 隔离、自定义存储路径防 C 盘爆满、一键清缓存严格保留登录态），配合内置 <code>browserProfiles</code> 集合变量与「切换浏览器」自动启停，一套循环轻松批量跑完多店铺任务。
             </p>
             <a class="inline-link" href="https://chromewebstore.google.com/detail/ljfnlclhcdgaelbfdmenmonomhlajgnc" target="_blank" rel="noopener">
-              前往 Chrome 应用商店安装 →
+              前往 Chrome 应用商店安装扩展 →
+            </a>
+          </article>
+
+          <article class="bento-card reveal">
+            <div class="bento-icon">🏝️</div>
+            <h3>极轻量原生桌面灵动岛</h3>
+            <p>
+              纯原生 WPF 打造，零额外浏览器内核、静止 <strong>0% CPU</strong>、不抢焦点且胶囊外完全点击穿透。弹簧阻尼丝滑展开，支持一键启动常用流程、独立小程序与浏览器空间，实时展示任务进度并在全屏应用时自动隐身。
+            </p>
+          </article>
+
+          <article class="bento-card reveal">
+            <div class="bento-icon">🧩</div>
+            <h3>独立弹窗小程序生态</h3>
+            <p>
+              像桌面小程序一样以独立圆角窗体运行，支持窗口置顶与多开并行，内置「Word 模板批量替换」「万能离线格式转换」等高频工具，商店一键热安装、免重启即开即用。
+            </p>
+            <a class="inline-link" href="https://github.com/fy-xiaofeng/jiexing-miniapps" target="_blank" rel="noopener">
+              浏览小程序仓库 →
             </a>
           </article>
 
           <article class="bento-card reveal">
             <div class="bento-icon">👁️</div>
-            <h3>内置 PP-OCRv5 视觉识别</h3>
+            <h3>内置 PP-OCRv5 &amp; CV 视觉识别</h3>
             <p>
-              面对无 UIA 控件树的老旧 ERP、Canvas 画布或远程桌面，直接调用本地离线 PP-OCRv5 引擎精准识别文字坐标，无需云端 API 费用与隐私外泄。
+              面对无 UIA 控件树的老旧 ERP、Canvas 画布或远程桌面，直接调用本地离线 PP-OCRv5 与图像模板匹配精准定位坐标，无需云端 API 费用与隐私外泄。
             </p>
           </article>
 
@@ -223,11 +242,11 @@
             </p>
           </article>
 
-          <article class="bento-card reveal">
+          <article class="bento-card bento-wide reveal">
             <div class="bento-icon">🔒</div>
-            <h3>本地优先与 DPAPI 密钥保险箱</h3>
+            <h3>本地优先、DPAPI 密钥保险箱与极速差量更新</h3>
             <p>
-              流程、运行日志与数据库全部留在你自己的电脑。敏感连接令牌由 Windows DPAPI 加密保护，模板导出与分享绝不泄露明文密钥。
+              流程、运行日志与浏览器空间数据全部留在你自己的电脑，敏感连接令牌由 Windows DPAPI 加密保护，模板导出与分享绝不泄露明文密钥；内置软件内 <strong>~6MB 差量更新</strong>，无需重复下载完整安装包。
             </p>
           </article>
         </div>
@@ -332,10 +351,17 @@
         <div class="section-head">
           <span class="eyebrow">开放生态</span>
           <h2>核心稳健演进，外围生态全面开源</h2>
-          <p>客户端保持高质量闭源迭代，技能库、插件库、在线模板库全面采用 MIT 协议开源，欢迎全球开发者与 AI 共同贡献。</p>
+          <p>客户端保持高质量迭代，技能库、小程序库、插件库、在线模板库全面开源开放，欢迎全球开发者与 AI 共同贡献。</p>
         </div>
 
         <div class="eco-grid">
+          <a class="eco-card" href="https://github.com/fy-xiaofeng/jiexing-miniapps" target="_blank" rel="noopener">
+            <span class="eco-tag">开源商店</span>
+            <h3>jiexing-miniapps</h3>
+            <p>官方与社区独立小程序仓库，含 Word 模板批量替换、万能离线格式转换等工具，客户端内一键热安装。</p>
+            <span class="eco-arrow">查看仓库 →</span>
+          </a>
+
           <a class="eco-card" href="https://github.com/fy-xiaofeng/jiexing-skills" target="_blank" rel="noopener">
             <span class="eco-tag">MIT 开源</span>
             <h3>jiexing-skills</h3>
@@ -403,6 +429,7 @@
       </div>
       <div class="footer-links">
         <a href="https://github.com/fy-xiaofeng/jiexing-official/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="https://github.com/fy-xiaofeng/jiexing-miniapps" target="_blank" rel="noopener">MiniApps</a>
         <a href="https://github.com/fy-xiaofeng/jiexing-skills" target="_blank" rel="noopener">Skills</a>
         <a href="https://github.com/fy-xiaofeng/jiexing-plugins" target="_blank" rel="noopener">Plugins</a>
         <a href="https://github.com/fy-xiaofeng/jiexing-templates" target="_blank" rel="noopener">Templates</a>
